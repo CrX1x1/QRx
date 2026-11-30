@@ -2,7 +2,6 @@ calc = False
 try:
     from turtle import Turtle
 except ImportError:
-    from TURTLE import Turtle
     import ti_graphics
 if __import__("sys").implementation.name == "cpython":
     calc = False
@@ -27,7 +26,7 @@ def get_scale(size, quiet = 4, max_span = 210):
 def draw_qr(
         grid, scale = 6, quiet = 4,
         o_x = 0, o_y = 0, 
-        dark = (0, 0, 0), light = (255, 255, 255),
+        dark = (0, 0, 0), light = (1, 1, 1),
         use_turtle = True):
     #dynamically scale the scale lol
     # floor(210/len(grid))
@@ -63,11 +62,13 @@ def draw_qr(
         size = len(grid)
         span = (size + 2 * quiet) * scale
         STATUS = 30 #size of status bar lol
-
-        ti_graphics.setColor(light)
-        ti_graphics.fillRect(o_x, o_y, span, span)
+    
+        #ti_graphics.setColor(light)
+        #ti_graphics.fillRect(o_x, o_y, span, span)
+        #calculators already start with white.
         ti_graphics.setColor(dark)
         for r in range(size):
             for c in range(size):
                 if grid[r][c]:
                     ti_graphics.fillRect(o_x + (quiet + c) * scale, o_y + (quiet + r) * scale + STATUS, scale, scale)
+    print(len(grid), scale, quiet, o_x, o_y, span)

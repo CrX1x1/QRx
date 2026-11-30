@@ -1,6 +1,7 @@
 _format_poly = 0x537
 _format_mask = 0x5412 #standard ISO mask pattern
 _version_poly = 0x1f25
+
 calc = False
 if __import__("sys").implementation.name == "cpython":
     calc = False
@@ -32,7 +33,7 @@ def alignment_coords(version):
     for _ in range(1, num):
         coords.append(pos)
         pos -= step
-    return coords #already in ascending order
+    return coords
 def put_alignment(cells, reserved, version):
     coords = alignment_coords(version)
     for r in coords:
@@ -190,7 +191,7 @@ def bch_version_bits(version):
     rem = version
     for _ in range(12):
         rem = (rem << 1) ^ (_version_poly if (rem >> 11) & 1 else 0)
-    return (version << 12) | (rem & 0xFFF) & 0x3FFFF
+    return ((version << 12) | (rem & 0xFFF)) & 0x3FFFF
 def reserve_version_info(reserved, version):
     if version < 7:
         return
@@ -202,6 +203,7 @@ def reserve_version_info(reserved, version):
     for r in range(6):
         for c in range(size - 11, size - 8):
             reserve_only(reserved, r, c)
+'''
 def stamp_version_info(cells, version):
     if version < 7:
         return
@@ -220,6 +222,17 @@ def stamp_version_info(cells, version):
             bit = (bits >> (17 - idx)) & 1
             cells[r][c] = bit
             idx += 1
+'''
+def stamp_version_info(cells, version): #ai assisted
+    if version < 7:
+        return
+    size = len(cells)
+    bits = bch_version_bits(version)
+    for i in range(18):
+        bit = (bits >> i) & 1
+        cells[size - 11 + (i % 3)][i // 3] = bit
+        cells[i // 3][size - 11 + (i % 3)] = bit
+'''
 def stamp_format_info(cells, ecc_bits_2, mask_id):
     size = len(cells)
     format_bits = bch_format_bits(ecc_bits_2, mask_id)
@@ -234,6 +247,24 @@ def stamp_format_info(cells, ecc_bits_2, mask_id):
     for i in range(8):
         bit = (format_bits >> (7 - i)) & 1
         cells[8][size - 8 + i] = bit
+'''
+def stamp_format_info(cells, ecc_bits_2, mask_id): #ai double fix lol
+    size = len(cells)
+    f = bch_format_bits(ecc_bits_2, mask_id)
+    # copy 1: around the top-left finder
+    for i in range(6):
+        cells[i][8] = (f >> i) & 1
+    cells[7][8] = (f >> 6) & 1
+    cells[8][8] = (f >> 7) & 1
+    cells[8][7] = (f >> 8) & 1
+    for i in range(9, 15):
+        cells[8][14 - i] = (f >> i) & 1
+    # copy 2: bottom-left column and top-right row
+    for i in range(8):
+        cells[8][size - 1 - i] = (f >> i) & 1
+    for i in range(8, 15):
+        cells[size - 15 + i][8] = (f >> i) & 1
+
 def penalty_score(cells):
     size = len(cells)
     score = 0

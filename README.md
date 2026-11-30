@@ -1,0 +1,29 @@
+# QRx
+
+A QR code generator for the TI-84 Evo.
+
+Generate scannable QR codes directly from the calculator. Supports QR version 1-40, the four error correction levels, automatic version selection, and an optional UTM tag to show everyone how cool you are.
+
+## Features
+ - Full QR Model 2 implementation (versions 1-40)
+ - Error correction levels from L to H (L, M, Q, H)
+ - automatic version selection based on payload length
+ - Optional UTM campaign tagging for URLs
+ - Native `ti_graphics` rendering (tried turtle, bad)
+ - Works on both calculator and computer (well, for testing)
+
+# Usage (Calculator)
+1. Transfer the Python files to your calculator.
+2. Run `main.py` (still in development)
+3. Enter text / URL
+4. Select ECC level and version (leave blank for auto)
+5. Toggle UTM if you'd like
+6. Press F1-F5 keys to generate.
+7. Rerun program to generate again.
+
+# Notes
+ - Higher versions will cause the calculator to run out of memory. V1-V8 are known to work fine(and is enough in most cases)
+ - The generator includes a UTM tag on links by default, it's toggleable
+ - Quiet zone and scaling is done automatically.
+
+ 
