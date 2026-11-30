@@ -14,7 +14,7 @@ def _draw_square(t, x, y, size):
     t.pendown()
     t.begin_fill()
     for _ in range(4):
-        t.forward(size)
+        t.forward(size-1)#quick fix
         t.right(90)
     t.end_fill()
     t.penup()
@@ -53,7 +53,6 @@ def draw_qr(
                         _draw_square(t, o_x + (quiet + c) * scale, o_y + (quiet + r) * scale, scale)
                     else: #cartesian coords for desktop turtle
                         _draw_square(t, o_x + (quiet + c) * scale, o_y - (quiet + r) * scale, scale)
-                        print("drawing at", o_x + (quiet + c) * scale, o_y + (quiet + r) * scale)
         t.hideturtle()
         if hasattr(t, "redraw"):
             t.redraw()#for calculator
@@ -71,4 +70,3 @@ def draw_qr(
             for c in range(size):
                 if grid[r][c]:
                     ti_graphics.fillRect(o_x + (quiet + c) * scale, o_y + (quiet + r) * scale + STATUS, scale, scale)
-    print(len(grid), scale, quiet, o_x, o_y, span)
