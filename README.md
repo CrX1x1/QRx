@@ -26,4 +26,6 @@ Generate scannable QR codes directly from the calculator. Supports QR version 1-
  - The generator includes a UTM tag on links by default, it's toggleable
  - Quiet zone and scaling is done automatically.
 
- 
+# Eye Candy!
+<img width="320" height="240" alt="cemetechQR" src="https://github.com/user-attachments/assets/3b8190e9-fa60-43d2-8329-a159c8478279" />
+<img width="320" height="240" alt="funnyNumber" src="https://github.com/user-attachments/assets/f92b10ca-3879-4466-91ab-0160433dde29" />
